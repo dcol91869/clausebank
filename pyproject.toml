@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clausebank"
+version = "0.1.0"
+description = "Document template management for law firms: versioned clause library, typed templates, four-eyes review and reproducible document assembly."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "David" }]
+keywords = ["document-automation", "templates", "legaltech", "clause-library", "docx", "fastapi"]
+dependencies = ["fastapi>=0.110", "sqlalchemy>=2.0", "pydantic>=2.5", "jinja2>=3.1", "python-docx>=1.1", "uvicorn>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clausebank"]
+
+[tool.pytest.ini_options]
+testpaths = ["src", "tests"]
+addopts = "--doctest-modules -q"
+pythonpath = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/clausebank/sample_library.py" = ["E501"]  # precedent text reads better unwrapped
